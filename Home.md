@@ -1,1 +1,1 @@
-Welcome to the SekshiBot wiki!
+Welcome to the munar wiki!
