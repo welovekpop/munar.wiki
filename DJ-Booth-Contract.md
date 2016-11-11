@@ -18,7 +18,7 @@ class MyAdapter extends Adapter {
 }
 ```
 
-## DJBooth
+## DJBooth Methods
 
 The DJ Booth object returned from the `getDJBooth` method may support the following methods:
 
@@ -40,3 +40,20 @@ And these optional properties, if available:
  - `duration` - Duration in seconds of the media.
 
 Adapters can decide to add additional properties freely.
+
+## DJBooth Events
+
+The DJ Booth contract should receive the following events on the adapter:
+
+### djBooth:advance
+
+The `djBooth:advance` event should be fired when a new song/media starts playing. It should receive one argument: an object with `previous` and `next` properties, containing the previous media, and the newly playing media, respectively. The media objects should be of the same format as the objects returned from [`getMedia()`](#getmedia-object). If there was no previous media, or if the previous media is unknown, the `previous` property should be `null`.
+
+The `djBooth:advance` event should also be fired when the previous song stops playing, and no new song starts. In this case, the `next` property should be `null`.
+
+```js
+adapter.receive('djBooth:advance', {
+  previous: previousMedia,
+  next: nextMedia
+})
+```
